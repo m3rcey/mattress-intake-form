@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Intake | Qualify & Close</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { 
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      min-height: 100vh;
+      color: #fff;
+      padding: 16px;
+    }
+    .container { max-width: 500px; margin: 0 auto; }
+    
+    h1 { 
+      text-align: center; 
+      font-size: 1.4rem;
+      margin-bottom: 4px;
+    }
+    .subtitle { 
+      text-align: center; 
+      color: #888; 
+      margin-bottom: 20px;
+      font-size: 0.85rem;
+    }
+    
+    .card {
+      background: #1e2a4a;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    
+    .section-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #4fd1c5;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .input-group {
+      margin-bottom: 16px;
+    }
+    .input-label {
+      display: block;
+      font-size: 0.85rem;
+      color: #aaa;
+      margin-bottom: 8px;
+    }
+    .input-field {
+      width: 100%;
+      padding: 14px;
+      border-radius: 12px;
+      border: 2px solid #2d3748;
+      background: #232b3a;
+      color: #fff;
+      font-size: 1rem;
+    }
+    .input-field:focus { outline: none; border-color: #4fd1c5; }
+    
+    .option-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .option-btn {
+      background: #2d3748;
+      border: 2px solid transparent;
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      flex: 1;
+      min-width: 100px;
+      text-align: center;
+    }
+    .option-btn:hover { background: #3d4a5c; }
+    .option-btn.selected {
+      border-color: #4fd1c5;
+      background: #1a3a3a;
+    }
+    
+    .checkbox-group {
+      display: grid;
+      gap: 8px;
+    }
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      padding: 12px;
+      background: #232b3a;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .checkbox-item input {
+      margin-right: 12px;
+      width: 20px;
+      height: 20px;
+      accent-color: #4fd1c5;
+    }
+    
+    .summary-box {
+      background: #232b3a;
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 16px;
+    }
+    .summary-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid #2d3748;
+      font-size: 0.9rem;
+    }
+    .summary-item:last-child { border-bottom: none; }
+    .summary-label { color: #888; }
+    .summary-value { color: #4fd1c5; font-weight: 600; }
+    
+    .btn {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+    .btn-primary {
+      background: #48bb78;
+      color: #fff;
+    }
+    .btn-secondary {
+      background: #2d3748;
+      color: #fff;
+    }
+    
+    .recommendation {
+      background: linear-gradient(135deg, #2d3748, #1a3a3a);
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 16px;
+      border-left: 4px solid #f6ad55;
+    }
+    .rec-title {
+      font-size: 0.8rem;
+      color: #f6ad55;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .rec-text {
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+    
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>📝 Customer Intake</h1>
+    <p class="subtitle">Qualify & personalize your pitch</p>
+    
+    <div id="formSection">
+      <div class="card">
+        <div class="section-title">👤 Basic Info</div>
+        <div class="input-group">
+          <label class="input-label">Customer Name</label>
+          <input type="text" class="input-field" id="custName" placeholder="First name">
+        </div>
+        <div class="input-group">
+          <label class="input-label">Who's Deciding?</label>
+          <div class="option-group">
+            <button class="option-btn" onclick="selectOption('decider', 'self', this)">Just Me</button>
+            <button class="option-btn" onclick="selectOption('decider', 'spouse', this)">Spouse/Partner</button>
+            <button class="option-btn" onclick="selectOption('decider', 'family', this)">Family</button>
+          </div>
+        </div>
+      </div>
+      
+      <div class="card">
+        <div class="section-title">💤 Sleep Issues</div>
+        <div class="checkbox-group">
+          <label class="checkbox-item">
+            <input type="checkbox" id="backPain">
+            <span>Back or neck pain</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" id="hotSleep">
+            <span>Sleeping hot / night sweats</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" id="partnerDisturb">
+            <span>Partner movement wakes me</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" id="snoring">
+            <span>Snoring issues</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" id="cantSleep">
+            <span>Trouble falling/staying asleep</span>
+          </label>
+        </div>
+      </div>
+      
+      <div class="card">
+        <div class="section-title">🛏️ Current Setup</div>
+        <div class="input-group">
+          <label class="input-label">Current Mattress Age</label>
+          <div class="option-group">
+            <button class="option-btn" onclick="selectOption('mattressAge', 'new', this)">&lt; 3 years</button>
+            <button class="option-btn" onclick="selectOption('mattressAge', 'medium', this)">3-7 years</button>
+            <button class="option-btn" onclick="selectOption('mattressAge', 'old', this)">7+ years</button>
+          </div>
+        </div>
+        <div class="input-group">
+          <label class="input-label">Current Size</label>
+          <div class="option-group">
+            <button class="option-btn" onclick="selectOption('currentSize', 'twin', this)">Twin</button>
+            <button class="option-btn" onclick="selectOption('currentSize', 'full', this)">Full</button>
+            <button class="option-btn" onclick="selectOption('currentSize', 'queen', this)">Queen</button>
+            <button class="option-btn" onclick="selectOption('currentSize', 'king', this)">King</button>
+          </div>
+        </div>
+      </div>
+      
+      <div class="card">
+        <div class="section-title">💰 Budget & Timeline</div>
+        <div class="input-group">
+          <label class="input-label">Budget Range</label>
+          <div class="option-group">
+            <button class="option-btn" onclick="selectOption('budget', 'budget', this)">Under $800</button>
+            <button class="option-btn" onclick="selectOption('budget', 'mid', this)">$800-1500</button>
+            <button class="option-btn" onclick="selectOption('budget', 'premium', this)">$1500-2500</button>
+            <button class="option-btn" onclick="selectOption('budget', 'luxury', this)">$2500+</button>
+          </div>
+        </div>
+        <div class="input-group">
+          <label class="input-label">Timeline</label>
+          <div class="option-group">
+            <button class="option-btn" onclick="selectOption('timeline', 'today', this)">Today</button>
+            <button class="option-btn" onclick="selectOption('timeline', 'week', this)">This week</button>
+            <button class="option-btn" onclick="selectOption('timeline', 'month', this)">This month</button>
+            <button class="option-btn" onclick="selectOption('timeline', 'looking', this)">Just looking</button>
+          </div>
+        </div>
+      </div>
+      
+      <div class="card">
+        <div class="section-title">🎯 Preferences</div>
+        <div class="input-group">
+          <label class="input-label">Firmness Preference</label>
+          <div class="option-group">
+            <button class="option-btn" onclick="selectOption('firmness', 'soft', this)">Soft</button>
+            <button class="option-btn" onclick="selectOption('firmness', 'medium', this)">Medium</button>
+            <button class="option-btn" onclick="selectOption('firmness', 'firm', this)">Firm</button>
+            <button class="option-btn" onclick="selectOption('firmness', 'unknown', this)">Not sure</button>
+          </div>
+        </div>
+        <div class="input-group">
+          <label class="input-label">Sleep Position</label>
+          <div class="option-group">
+            <button class="option-btn" onclick="selectOption('position', 'back', this)">Back</button>
+            <button class="option-btn" onclick="selectOption('position', 'side', this)">Side</button>
+            <button class="option-btn" onclick="selectOption('position', 'stomach', this)">Stomach</button>
+            <button class="option-btn" onclick="selectOption('position', 'mixed', this)">Mixed</button>
+          </div>
+        </div>
+      </div>
+      
+      <button class="btn btn-primary" onclick="generateSummary()">Generate Summary</button>
+    </div>
+    
+    <div id="summarySection" class="hidden">
+      <div class="card">
+        <div class="section-title">📋 Customer Profile</div>
+        <div class="summary-box" id="summaryContent"></div>
+        
+        <div class="recommendation">
+          <div class="rec-title">💡 PITCH STRATEGY</div>
+          <div class="rec-text" id="pitchStrategy"></div>
+        </div>
+        
+        <div class="recommendation" style="margin-top: 12px;">
+          <div class="rec-title">🎯 RECOMMENDED APPROACH</div>
+          <div class="rec-text" id="recommendedApproach"></div>
+        </div>
+      </div>
+      
+      <button class="btn btn-secondary" onclick="newCustomer()">New Customer</button>
+    </div>
+  </div>
+
+  <script>
+    const selections = {};
+    
+    function selectOption(category, value, btn) {
+      selections[category] = value;
+      const siblings = btn.parentElement.querySelectorAll('.option-btn');
+      siblings.forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+    }
+    
+    function generateSummary() {
+      const name = document.getElementById('custName').value || 'Customer';
+      const issues = [];
+      if (document.getElementById('backPain').checked) issues.push('Back/neck pain');
+      if (document.getElementById('hotSleep').checked) issues.push('Sleeping hot');
+      if (document.getElementById('partnerDisturb').checked) issues.push('Partner disturbance');
+      if (document.getElementById('snoring').checked) issues.push('Snoring');
+      if (document.getElementById('cantSleep').checked) issues.push('Insomnia');
+      
+      let summaryHTML = `
+        <div class="summary-item">
+          <span class="summary-label">Name</span>
+          <span class="summary-value">${name}</span>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label">Decision Maker</span>
+          <span class="summary-value">${formatValue(selections.decider) || 'Not specified'}</span>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label">Sleep Issues</span>
+          <span class="summary-value">${issues.length > 0 ? issues.join(', ') : 'None noted'}</span>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label">Budget</span>
+          <span class="summary-value">${formatValue(selections.budget) || 'Not specified'}</span>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label">Timeline</span>
+          <span class="summary-value">${formatValue(selections.timeline) || 'Not specified'}</span>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label">Firmness</span>
+          <span class="summary-value">${formatValue(selections.firmness) || 'Not specified'}</span>
+        </div>
+      `;
+      
+      document.getElementById('summaryContent').innerHTML = summaryHTML;
+      
+      // Generate pitch strategy
+      let strategy = '';
+      if (issues.includes('Back/neck pain')) {
+        strategy += 'Lead with support and pressure relief. Mention spinal alignment benefits. ';
+      }
+      if (issues.includes('Sleeping hot')) {
+        strategy += 'Focus on cooling technology and breathable materials. ';
+      }
+      if (issues.includes('Partner disturbance')) {
+        strategy += 'Demo motion isolation - have them test with partner. ';
+      }
+      if (selections.budget === 'budget') {
+        strategy += 'Emphasize value and financing options. Show best sellers in range. ';
+      }
+      if (selections.timeline === 'today') {
+        strategy += 'They\'re ready to buy - focus on delivery timing and close. ';
+      }
+      if (selections.decider === 'spouse') {
+        strategy += 'Get spouse involved ASAP or set up follow-up. Offer video call. ';
+      }
+      
+      document.getElementById('pitchStrategy').textContent = strategy || 'Focus on comfort testing and finding their perfect match. Ask discovery questions to uncover needs.';
+      
+      // Recommended approach
+      let approach = '';
+      if (selections.firmness === 'unknown') {
+        approach = 'Start with the Sleep Quiz on the kiosk. Let them test 3 firmness levels. ';
+      }
+      approach += 'Show 2-3 options in their budget range. Always offer the protection plan. ';
+      if (selections.timeline === 'today' || selections.timeline === 'week') {
+        approach += 'Check inventory for immediate delivery. Create urgency. ';
+      }
+      
+      document.getElementById('recommendedApproach').textContent = approach;
+      
+      document.getElementById('formSection').classList.add('hidden');
+      document.getElementById('summarySection').classList.remove('hidden');
+    }
+    
+    function formatValue(val) {
+      const formats = {
+        'self': 'Just them', 'spouse': 'Spouse/Partner', 'family': 'Family',
+        'budget': 'Under $800', 'mid': '$800-1500', 'premium': '$1500-2500', 'luxury': '$2500+',
+        'today': 'Buying today', 'week': 'This week', 'month': 'This month', 'looking': 'Just browsing',
+        'soft': 'Soft', 'medium': 'Medium', 'firm': 'Firm', 'unknown': 'Not sure',
+        'back': 'Back sleeper', 'side': 'Side sleeper', 'stomach': 'Stomach sleeper', 'mixed': 'Mixed positions',
+        'new': 'Under 3 years', 'medium': '3-7 years', 'old': '7+ years',
+        'twin': 'Twin', 'full': 'Full', 'queen': 'Queen', 'king': 'King'
+      };
+      return formats[val] || val;
+    }
+    
+    function newCustomer() {
+      document.getElementById('formSection').classList.remove('hidden');
+      document.getElementById('summarySection').classList.add('hidden');
+      document.getElementById('custName').value = '';
+      document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+      document.querySelectorAll('.option-btn').forEach(btn => btn.classList.remove('selected'));
+      Object.keys(selections).forEach(k => delete selections[k]);
+    }
+  </script>
+</body>
+</html>
